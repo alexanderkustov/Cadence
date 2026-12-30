@@ -16,10 +16,10 @@ Cadence is a local Windows year planner. January through December share one cont
 ## Screenshots
 
 ### Year Wall
-![Cadence year wall view](docs/screenshots/home.png)
+![Cadence year wall view](docs/screenshots/home.jpg)
 
 ### Settings & Categories
-![Cadence settings dialog](docs/screenshots/settings.png)
+![Cadence settings dialog](docs/screenshots/settings.jpg)
 
 ## Planning
 
