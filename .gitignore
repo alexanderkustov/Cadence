@@ -1,0 +1,30 @@
+# Dependencies & frontend build
+node_modules/
+dist/
+dist-ssr/
+.vite/
+*.tsbuildinfo
+*.local
+
+# Tauri & Rust build artifacts
+src-tauri/target/
+src-tauri/gen/
+*.rs.bk
+
+# Local databases & backups
+*.sqlite
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*-backup.json
+
+# Environment & logs
+.env
+.env.*
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
