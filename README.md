@@ -4,14 +4,14 @@
 
 # Cadence
 
-![Platform](https://img.shields.io/badge/Platform-Windows-0078D4?style=flat-square&logo=windows&logoColor=white)
+![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Windows-555555?style=flat-square)
 ![Tauri](https://img.shields.io/badge/Tauri-2-24C8DB?style=flat-square&logo=tauri&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=141414)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-Local--First-003B57?style=flat-square&logo=sqlite&logoColor=white)
 ![Offline](https://img.shields.io/badge/Network-Offline%20%26%20Private-28C840?style=flat-square)
 
-Cadence is a local Windows year planner. January through December share one continuous, 31-column wall grid that fits the window without scrolling. The database starts empty. The desktop app uses the system WebView2 runtime, bundled Inter, and SQLite; it does not call any external service or require an account.
+Cadence is a local macOS and Windows year planner. January through December share one continuous, 31-column wall grid that fits the window without scrolling. The database starts empty. The desktop app uses the system WebView (WebKit on macOS, WebView2 on Windows), bundled Inter, and SQLite; it does not call any external service or require an account.
 
 ## Screenshots
 
@@ -42,7 +42,7 @@ Cadence is a local Windows year planner. January through December share one cont
 
 ## Run from source
 
-Install Node.js 22.18 or newer, npm, stable Rust with the Windows MSVC target, Visual Studio Build Tools with **Desktop development with C++** and the Windows SDK, and Microsoft Edge WebView2 Runtime. From the project directory:
+Install Node.js 22.18 or newer, npm, and stable Rust. On Windows, also install the Windows MSVC target, Visual Studio Build Tools with **Desktop development with C++** and the Windows SDK, and Microsoft Edge WebView2 Runtime. On macOS, install Xcode Command Line Tools (`xcode-select --install`). From the project directory:
 
 ```powershell
 npm ci
@@ -51,17 +51,27 @@ npm run tauri dev
 
 The desktop command starts Vite and the native application together. Opening the Vite URL in a browser alone does not provide the SQLite backend.
 
+## macOS release
+
+Build on a Mac with:
+
+```sh
+npm run tauri:mac
+```
+
+The app bundle and disk image are written under `src-tauri/target/release/bundle/macos/` and `src-tauri/target/release/bundle/dmg/`. Local builds are unsigned; macOS may require opening the app from Finder and approving it in **Privacy & Security**.
+
 ## Windows release and installation
 
 ```powershell
 npm run tauri build -- --bundles nsis
 ```
 
-Run the resulting setup executable under `src-tauri/target/release/bundle/nsis/`. The standalone desktop executable is `src-tauri/target/release/cadence.exe`. Install WebView2 first on a machine that lacks it. Dependency and installer-tool downloads are needed for the first build, not for normal use. Local builds are unsigned.
+On Windows, run the resulting setup executable under `src-tauri/target/release/bundle/nsis/`. The standalone desktop executable is `src-tauri/target/release/cadence.exe`. Install WebView2 first on a machine that lacks it. Dependency and installer-tool downloads are needed for the first build, not for normal use. Local builds are unsigned.
 
 ## Storage and backups
 
-All-day boundaries are inclusive ISO calendar dates, not timestamps. SQLite storage is under `%LOCALAPPDATA%\studio.cadence.yearplanner\cadence.sqlite3`. Events, categories, and appearance persist locally. **Settings → Export JSON** saves a versioned snapshot (`cadence-backup.json`). **Restore JSON** validates it and asks before replacing the calendar. Restoration is transactional and undoable. Undo/redo keeps the last 32 edits during the current application session.
+All-day boundaries are inclusive ISO calendar dates, not timestamps. SQLite storage uses the operating system's app data directory (on Windows, `%LOCALAPPDATA%\studio.cadence.yearplanner\cadence.sqlite3`; on macOS, `~/Library/Application Support/studio.cadence.yearplanner/cadence.sqlite3`). Events, categories, and appearance persist locally. **Settings → Export JSON** saves a versioned snapshot (`cadence-backup.json`). **Restore JSON** validates it and asks before replacing the calendar. Restoration is transactional and undoable. Undo/redo keeps the last 32 edits during the current application session.
 
 ## Structure and verification
 
